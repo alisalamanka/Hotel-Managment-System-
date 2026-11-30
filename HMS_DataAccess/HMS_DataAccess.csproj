@@ -53,6 +53,7 @@
     <Compile Include="ClsInvoiceData.cs" />
     <Compile Include="ClsOrderData.cs" />
     <Compile Include="ClsOrderTypeData.cs" />
+    <Compile Include="ClsPaymentData.cs" />
     <Compile Include="ClsPersonsData.cs" />
     <Compile Include="ClsReservationData.cs" />
     <Compile Include="ClsRoomData.cs" />
