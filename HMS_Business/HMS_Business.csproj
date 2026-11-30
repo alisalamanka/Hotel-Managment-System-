@@ -52,6 +52,7 @@
     <Compile Include="ClsInvoice.cs" />
     <Compile Include="ClsOrder.cs" />
     <Compile Include="ClsOrderType.cs" />
+    <Compile Include="ClsPayment.cs" />
     <Compile Include="ClsPerson.cs" />
     <Compile Include="ClsCountry.cs" />
     <Compile Include="ClsResevation.cs" />
