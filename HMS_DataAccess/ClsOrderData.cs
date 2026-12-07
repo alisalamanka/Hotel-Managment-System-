@@ -156,6 +156,36 @@ namespace HMS_DataAccess
             }
         }
 
+        public static bool OrderLinkedWithServiceUsage(int OrderID)
+        {
+            bool isLinked = false;
+
+            using (SqlConnection connection = new SqlConnection(ConfigurationManager.AppSettings["ConnectionString"]))
+            using (SqlCommand command = new SqlCommand("select dbo.FN_OrderLinkedWithServiceUsageID(@OrderID)", connection))
+            {
+                command.CommandType = CommandType.Text;
+                command.Parameters.Add("@OrderID", SqlDbType.Int).Value = OrderID;
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        isLinked = Convert.ToBoolean(result);
+                    }
+                }
+                catch (Exception)
+                {
+                    isLinked = false;
+                }
+            }
+
+            return isLinked;
+        }
+
+
 
         public static DataTable GetOrdersList(
             ref Exception ErrorOccurred)

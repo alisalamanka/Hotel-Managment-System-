@@ -247,6 +247,18 @@ namespace HMS_Business
                 Notes);
         }
 
+        public static bool DoesStayHaveInvoice(int stayID)
+        {
+            if (stayID <= 0)
+                return false;
+
+            return ClsStayData.DoesStayHaveInvoice(stayID);
+        }
+
+        public static bool ReservationLinkedWithStay(int ResID)
+        {
+            return ClsStayData.ReservationLinkedWithStay(ResID);
+        }
 
         public bool DeleteStay()
         {

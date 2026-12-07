@@ -175,6 +175,66 @@ namespace HMS_DataAccess
             return stayID;
         }
 
+        public static bool DoesStayHaveInvoice(int stayID)
+        {
+            bool hasInvoice = false;
+
+            using (SqlConnection connection = new SqlConnection(ConfigurationManager.AppSettings["ConnectionString"]))
+            using (SqlCommand command = new SqlCommand("select dbo.FN_StayHasInvoice(@StayID)", connection))
+            {
+                command.CommandType = CommandType.Text;
+                command.Parameters.Add("@StayID", SqlDbType.Int).Value = stayID;
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        hasInvoice = Convert.ToBoolean(result);
+                    }
+                }
+                catch (Exception)
+                {
+                    hasInvoice = false;
+                }
+            }
+
+            return hasInvoice;
+        }
+
+
+        public static bool ReservationLinkedWithStay(int ReservationID)
+        {
+            bool isLinked = false;
+
+            try
+            {
+                string connString = ConfigurationManager.AppSettings["ConnectionString"];
+
+                using (SqlConnection connection = new SqlConnection(connString))
+                using (SqlCommand command = new SqlCommand("SELECT dbo.FN_ReservationIsLinkedWithStay(@ReservationID)", connection))
+                {
+                    command.CommandType = CommandType.Text;
+                    command.Parameters.Add("@ReservationID", SqlDbType.Int).Value = ReservationID;
+
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        isLinked = Convert.ToBoolean(result);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                isLinked = false;
+            }
+
+            return isLinked;
+        }
         public static bool UpdateStay(
             int stayID,
             int guestID,

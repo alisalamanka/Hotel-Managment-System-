@@ -305,6 +305,11 @@ namespace HMS.Service_Usage
                 e.Cancel = true;
                 errorProvider1.SetError(txtOrderID, "No Order Found With This ID!");
             }
+            else if (ClsOrder.IsLinkedWithserviceUsage(int.Parse(txtOrderID.Text)))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtOrderID, "this Order is Linked With Another Service Usage!");
+            }
             else
             {
                 errorProvider1.SetError(txtOrderID, "");

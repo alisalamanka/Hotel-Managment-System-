@@ -10,7 +10,7 @@ namespace HMS.Invoices
     {
         private static DataTable _dtInvoiceList = ClsInvoice.GetAllInvoices();
         private DataTable _InvoicesTable = _dtInvoiceList.DefaultView.ToTable(
-            false, "InvoiceID", "StayID", "IssueDate", "CreatedByUserID", "TotalAmount", "RamainingAmount", "status"
+            false, "InvoiceID", "StayID", "IssueDate", "CreatedByUserID", "TotalAmount", "RamainingAmount", "Status"
         );
 
         public FRMmanageInvoices()
@@ -183,7 +183,7 @@ namespace HMS.Invoices
             else
             {
                 _InvoicesTable.DefaultView.RowFilter =
-                    $"[Status] like '{CBInvoiceStatus.Text}'";
+                    $"[Status] like '%{CBInvoiceStatus.Text.Trim()}'";
             }
 
             lblNumberOfInvoices.Text = DGVInvoices.RowCount.ToString();
@@ -242,12 +242,12 @@ namespace HMS.Invoices
 
         private void DGVInvoices_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
-            {
-                DGVInvoices.ClearSelection();
-                DGVInvoices.Rows[e.RowIndex].Selected = true;
-                DGVInvoices.CurrentCell = DGVInvoices.Rows[e.RowIndex].Cells[e.ColumnIndex];
-            }
+            //if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            //{
+            //    DGVInvoices.ClearSelection();
+            //    DGVInvoices.Rows[e.RowIndex].Selected = true;
+            //    DGVInvoices.CurrentCell = DGVInvoices.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            //}
         }
     }
 }

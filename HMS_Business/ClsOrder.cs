@@ -256,6 +256,10 @@ namespace HMS_Business
             return Cancelled;
         }
 
+        public static bool IsLinkedWithserviceUsage(int OrderID)
+        {
+            return ClsOrderData.OrderLinkedWithServiceUsage(OrderID);
+        }
 
         public bool Save()
         {

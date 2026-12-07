@@ -104,7 +104,7 @@
             this.CBInvoiceStatus.Items.AddRange(new object[] {
             "All",
             "UnPaid",
-            "Partialy Paid",
+            "Partially Paid",
             "Paid",
             "Cancled"});
             this.CBInvoiceStatus.Location = new System.Drawing.Point(621, 280);

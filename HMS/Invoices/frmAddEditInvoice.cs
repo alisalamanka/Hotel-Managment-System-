@@ -120,6 +120,11 @@ namespace HMS.Invoices
                 errorProvider1.SetError(txtStayID, $"No Stay With ID = {txtStayID.Text}!");
                 e.Cancel = true;
             }
+            else if (ClsStay.DoesStayHaveInvoice(int.Parse(txtStayID.Text)))
+            {
+                errorProvider1.SetError(txtStayID, $"This Stay is Already Linked With Invoice!");
+                e.Cancel = true;
+            }
             else
             {
                 errorProvider1.SetError(txtStayID, "");

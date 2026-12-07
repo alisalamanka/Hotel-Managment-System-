@@ -57,7 +57,7 @@ namespace HMS.Stays
                         txtRoomID.Text = "";
                         txtReservationID.Text = "";
 
-                        txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
+                        //txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
                         txtUserID.Enabled = false;
 
                         DTPACtualCheckIn.Value = DateTime.Now;
@@ -249,6 +249,12 @@ namespace HMS.Stays
                 errorProvider1.SetError(txtReservationID, $"No Reservation With ID = {txtReservationID.Text}");
                 e.Cancel = true;
             }
+            else if (ClsStay.ReservationLinkedWithStay((int.Parse(txtReservationID.Text))))
+            {
+                errorProvider1.SetError(txtReservationID, $"Reservation With this ID is Already linked with Another Stay");
+                e.Cancel = true;
+            }
+
             else
             {
                 errorProvider1.SetError(txtReservationID, "");
