@@ -1,4 +1,4 @@
-﻿using HMS.Service_Usage;
+﻿using HMS.Dashboard;
 using System;
 using System.Windows.Forms;
 
@@ -14,7 +14,7 @@ namespace HMS
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmAddEditServiceUsageInfo());
+            Application.Run(new FrmDashboard());
         }
     }
 }

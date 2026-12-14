@@ -73,7 +73,7 @@ namespace HMS_DataAccess
 
         public static int GetTotalAvailableRooms()
         {
-            return GetIntValue("FN_GetTotalAvailableRooms");
+            return GetIntValue("FN_GetTotalAvaibleRooms");
         }
 
         public static int GetTotalCleaningRooms()
@@ -118,7 +118,7 @@ namespace HMS_DataAccess
 
         public static int GetTotalReservations()
         {
-            return GetIntValue("FN_GetTotalReservations");
+            return GetIntValue("FN_GetTotalRservations");
         }
     }
 }
