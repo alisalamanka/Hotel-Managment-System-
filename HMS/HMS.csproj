@@ -991,6 +991,17 @@
     <Content Include="packages\Guna.UI2.WinForms.2.0.4.8\lib\net7.0-windows7.0\Guna.UI2.dll" />
     <Content Include="packages\Guna.UI2.WinForms.2.0.4.8\lib\netcoreapp3.1\Guna.UI2.dll" />
     <Content Include="packages\Guna.UI2.WinForms.2.0.4.8\LICENSE.txt" />
+    <None Include="Resources\pay1.png" />
+    <None Include="Resources\Order.png" />
+    <None Include="Resources\positive.png" />
+    <None Include="Resources\Outstanding.png" />
+    <None Include="Resources\RevenuKPI.png" />
+    <None Include="Resources\StayKpiIcon.png" />
+    <None Include="Resources\Guest.png" />
+    <None Include="Resources\GuestKPI.png" />
+    <None Include="Resources\StayKPI.png" />
+    <None Include="Resources\ReservationKPI.png" />
+    <None Include="Resources\RoomKPI.png" />
     <None Include="Resources\retention.png" />
     <None Include="Resources\Service264.png" />
     <None Include="Resources\responsible.png" />
@@ -1022,7 +1033,6 @@
     <None Include="Resources\finduserr.png" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Dashboard\" />
     <Folder Include="obj\Release\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
