@@ -8,10 +8,10 @@ namespace HMS_Business
     public class ClsPayment
     {
         public int? PaymentID { get; set; }
-        public int StayID { get; set; }
-        public int ApplicationID { get; set; }
+        public int InvoiceID { get; set; }
+        public ClsInvoice InvoiceInfo { get; set; }
         public decimal Amount { get; set; }
-        public string PaymentMethod { get; set; }
+        public int PaymentMethodID { get; set; }
         public DateTime PaymentDate { get; set; }
         public int CreatedByUserID { get; set; }
         public string Notes { get; set; }
@@ -28,10 +28,9 @@ namespace HMS_Business
         public ClsPayment()
         {
             PaymentID = null;
-            StayID = 0;
-            ApplicationID = 0;
+            InvoiceID = -1;
             Amount = 0m;
-            PaymentMethod = "";
+            PaymentMethodID = -1;
             PaymentDate = DateTime.Now;
             CreatedByUserID = 0;
             Notes = "";
@@ -42,20 +41,19 @@ namespace HMS_Business
 
         private ClsPayment(
             int paymentID,
-            int stayID,
-            int applicationID,
+            int InvoiceID,
             decimal amount,
-            string paymentMethod,
+            int paymentMethodID,
             DateTime paymentDate,
             int createdByUserID,
             string notes,
             string status)
         {
             this.PaymentID = paymentID;
-            this.StayID = stayID;
-            this.ApplicationID = applicationID;
+            this.InvoiceID = InvoiceID;
+            InvoiceInfo = ClsInvoice.Find(this.InvoiceID);
             this.Amount = amount;
-            this.PaymentMethod = paymentMethod;
+            this.PaymentMethodID = paymentMethodID;
             this.PaymentDate = paymentDate;
             this.CreatedByUserID = createdByUserID;
             this.Notes = notes;
@@ -66,10 +64,9 @@ namespace HMS_Business
 
         public static ClsPayment Find(int paymentID)
         {
-            int stayID = 0;
-            int applicationID = 0;
+            int InvoiceID = 0;
             decimal amount = 0m;
-            string paymentMethod = "";
+            int paymentMethodID = -1;
             DateTime paymentDate = DateTime.MinValue;
             int createdByUserID = 0;
             string notes = "";
@@ -78,10 +75,9 @@ namespace HMS_Business
 
             bool isFound = ClsPaymentData.GetPaymentInfoByID(
                 paymentID,
-                ref stayID,
-                ref applicationID,
+                ref InvoiceID,
                 ref amount,
-                ref paymentMethod,
+                ref paymentMethodID,
                 ref paymentDate,
                 ref createdByUserID,
                 ref notes,
@@ -99,14 +95,31 @@ namespace HMS_Business
 
             return new ClsPayment(
                 paymentID,
-                stayID,
-                applicationID,
+                InvoiceID,
                 amount,
-                paymentMethod,
+                paymentMethodID,
                 paymentDate,
                 createdByUserID,
                 notes,
                 status);
+        }
+
+        public static string GetPaymentMethodeString(int ID)
+        {
+            switch (ID)
+            {
+                case 1:
+                    return "Cash";
+                case 2:
+                    return "Credit Card";
+                case 3:
+                    return "Debit Card";
+                case 4:
+                    return "Bank Transfer";
+                default:
+                    return "Cash";
+
+            }
         }
 
         public static DataTable GetAllPayments()
@@ -123,18 +136,31 @@ namespace HMS_Business
             return dt;
         }
 
+        public static DataTable GetAllPaymentMethods()
+        {
+            Exception error = null;
+            DataTable dt = ClsPaymentData.GetAllPaymentMethods(ref error);
+
+            if (error != null)
+            {
+                ClsUtil.ClsLogger.LogError("Failed to get all payment Methods", error);
+                return null;
+            }
+
+            return dt;
+        }
+
+
         private bool _AddNewPayment()
         {
             Exception error = null;
 
             int? newPaymentID = ClsPaymentData.AddNewPayment(
-                this.StayID,
-                this.ApplicationID,
+                this.InvoiceID,
                 this.Amount,
-                this.PaymentMethod,
+                this.PaymentMethodID,
                 this.PaymentDate,
                 this.CreatedByUserID,
-                this.Notes,
                 this.Status,
                 ref error);
 
@@ -142,7 +168,7 @@ namespace HMS_Business
             {
                 if (error != null)
                 {
-                    ClsUtil.ClsLogger.LogError($"Failed to add new payment for StayID = {this.StayID}", error);
+                    ClsUtil.ClsLogger.LogError($"Failed to add new payment for InvoiceID = {this.InvoiceID}", error);
                 }
                 return false;
             }
@@ -160,12 +186,11 @@ namespace HMS_Business
 
             bool isUpdated = ClsPaymentData.UpdatePayment(
                 this.PaymentID.Value,
-                this.StayID,
-                this.ApplicationID,
+                this.InvoiceID,
                 this.Amount,
-                this.PaymentMethod,
+                this.PaymentMethodID,
+                this.CreatedByUserID,
                 this.PaymentDate,
-                this.Notes,
                 this.Status,
                 ref error);
 

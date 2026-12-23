@@ -9,10 +9,9 @@ namespace HMS_DataAccess
     {
         public static bool GetPaymentInfoByID(
             int paymentID,
-            ref int stayID,
-            ref int applicationID,
+            ref int InvoiceID,
             ref decimal amount,
-            ref string paymentMethod,
+            ref int paymentMethodID,
             ref DateTime paymentDate,
             ref int createdByUserID,
             ref string notes,
@@ -28,7 +27,7 @@ namespace HMS_DataAccess
 
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_FindPaymentByID", conn))
+                    using (SqlCommand cmd = new SqlCommand("SP_GetPaymentInfoByID", conn))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@PaymentID", paymentID);
@@ -40,10 +39,9 @@ namespace HMS_DataAccess
                             if (dr.Read())
                             {
                                 isFound = true;
-                                stayID = Convert.ToInt32(dr["StayID"]);
-                                applicationID = Convert.ToInt32(dr["ApplicationID"]);
+                                InvoiceID = Convert.ToInt32(dr["InvoiceID"]);
                                 amount = Convert.ToDecimal(dr["Amount"]);
-                                paymentMethod = dr["PaymentMethod"].ToString();
+                                paymentMethodID = Convert.ToInt16(dr["PaymentMethodID"]);
                                 paymentDate = Convert.ToDateTime(dr["PaymentDate"]);
                                 createdByUserID = Convert.ToInt32(dr["CreatedByUserID"]);
                                 notes = dr["Notes"] != DBNull.Value ? dr["Notes"].ToString() : "";
@@ -73,7 +71,7 @@ namespace HMS_DataAccess
 
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_GetAllPayments", conn))
+                    using (SqlCommand cmd = new SqlCommand("SP_GetPAllPayments", conn))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
 
@@ -94,14 +92,45 @@ namespace HMS_DataAccess
             return dt;
         }
 
+        public static DataTable GetAllPaymentMethods(ref Exception error)
+        {
+            DataTable dt = new DataTable();
+            error = null;
+
+            try
+            {
+                string connString = ConfigurationManager.AppSettings["ConnectionString"];
+
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    using (SqlCommand cmd = new SqlCommand("SP_GetPaymentMethodesList", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        conn.Open();
+
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(dt);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex;
+            }
+
+            return dt;
+        }
+
+
         public static int? AddNewPayment(
-            int stayID,
-            int applicationID,
+            int InvoiceID,
             decimal amount,
-            string paymentMethod,
+            int paymentMethodID,
             DateTime paymentDate,
             int createdByUserID,
-            string notes,
             string status,
             ref Exception error)
         {
@@ -114,18 +143,16 @@ namespace HMS_DataAccess
 
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_AddNewPayment", conn))
+                    using (SqlCommand cmd = new SqlCommand("SP_AddPayment", conn))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
 
-                        cmd.Parameters.AddWithValue("@StayID", stayID);
-                        cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                        cmd.Parameters.AddWithValue("@InvoiceID", InvoiceID);
                         cmd.Parameters.AddWithValue("@Amount", amount);
-                        cmd.Parameters.AddWithValue("@PaymentMethod", paymentMethod);
+                        cmd.Parameters.AddWithValue("@PaymentMethodID", paymentMethodID);
                         cmd.Parameters.AddWithValue("@PaymentDate", paymentDate);
-                        cmd.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
-                        cmd.Parameters.AddWithValue("@Notes",
-                            !string.IsNullOrWhiteSpace(notes) ? (object)notes : DBNull.Value);
+                        cmd.Parameters.AddWithValue("@UserID", createdByUserID);
+
                         cmd.Parameters.AddWithValue("@Status", status);
 
                         SqlParameter newIdParam = new SqlParameter("@NewID", SqlDbType.Int)
@@ -155,12 +182,11 @@ namespace HMS_DataAccess
 
         public static bool UpdatePayment(
             int paymentID,
-            int stayID,
-            int applicationID,
+            int Invoice,
             decimal amount,
-            string paymentMethod,
+            int UserID,
+            int paymentMethodID,
             DateTime paymentDate,
-            string notes,
             string status,
             ref Exception error)
         {
@@ -178,14 +204,14 @@ namespace HMS_DataAccess
                         cmd.CommandType = CommandType.StoredProcedure;
 
                         cmd.Parameters.AddWithValue("@PaymentID", paymentID);
-                        cmd.Parameters.AddWithValue("@StayID", stayID);
-                        cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                        cmd.Parameters.AddWithValue("@InvoiceID", Invoice);
                         cmd.Parameters.AddWithValue("@Amount", amount);
-                        cmd.Parameters.AddWithValue("@PaymentMethod", paymentMethod);
+                        cmd.Parameters.AddWithValue("@UserID", UserID);
+                        cmd.Parameters.AddWithValue("@PaymentMethodeID", paymentMethodID);
+
                         cmd.Parameters.AddWithValue("@PaymentDate", paymentDate);
-                        cmd.Parameters.AddWithValue("@Notes",
-                            !string.IsNullOrWhiteSpace(notes) ? (object)notes : DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Status", status);
+
+                        cmd.Parameters.AddWithValue("@Statue", status);
 
                         SqlParameter updatedParam = new SqlParameter("@Updated", SqlDbType.Bit)
                         {
@@ -223,7 +249,7 @@ namespace HMS_DataAccess
 
                 using (SqlConnection conn = new SqlConnection(connString))
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_DeletePayment", conn))
+                    using (SqlCommand cmd = new SqlCommand("SP_deletePayment", conn))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@PaymentID", paymentID);

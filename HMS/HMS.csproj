@@ -232,6 +232,12 @@
     <Compile Include="Order\FrmShowOrderInfo.Designer.cs">
       <DependentUpon>FrmShowOrderInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Payments\Controls\UVpaymentInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payments\Controls\UVpaymentInfo.Designer.cs">
+      <DependentUpon>UVpaymentInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\FindPerson.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -491,6 +497,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Order\FrmShowOrderInfo.resx">
       <DependentUpon>FrmShowOrderInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\Controls\UVpaymentInfo.resx">
+      <DependentUpon>UVpaymentInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\FindPerson.resx">
       <DependentUpon>FindPerson.cs</DependentUpon>
