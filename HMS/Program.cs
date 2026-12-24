@@ -1,4 +1,4 @@
-﻿using HMS.Dashboard;
+﻿using HMS.Payments;
 using System;
 using System.Windows.Forms;
 
@@ -14,7 +14,7 @@ namespace HMS
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmDashboard());
+            Application.Run(new FrmPaymentDetails(1));
         }
     }
 }
