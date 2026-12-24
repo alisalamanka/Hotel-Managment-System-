@@ -14,7 +14,7 @@ namespace HMS
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmAddEdditPayment(1));
+            Application.Run(new FrmManagePayments());
         }
     }
 }
