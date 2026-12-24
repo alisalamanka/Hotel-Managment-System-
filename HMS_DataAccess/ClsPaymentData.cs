@@ -14,8 +14,7 @@ namespace HMS_DataAccess
             ref int paymentMethodID,
             ref DateTime paymentDate,
             ref int createdByUserID,
-            ref string notes,
-            ref string status,
+            ref int status,
             ref Exception error)
         {
             bool isFound = false;
@@ -41,11 +40,10 @@ namespace HMS_DataAccess
                                 isFound = true;
                                 InvoiceID = Convert.ToInt32(dr["InvoiceID"]);
                                 amount = Convert.ToDecimal(dr["Amount"]);
-                                paymentMethodID = Convert.ToInt16(dr["PaymentMethodID"]);
+                                paymentMethodID = Convert.ToInt16(dr["PaymentMethodeID"]);
                                 paymentDate = Convert.ToDateTime(dr["PaymentDate"]);
-                                createdByUserID = Convert.ToInt32(dr["CreatedByUserID"]);
-                                notes = dr["Notes"] != DBNull.Value ? dr["Notes"].ToString() : "";
-                                status = dr["Status"].ToString();
+                                createdByUserID = Convert.ToInt32(dr["CreatdeByUserID"]);
+                                status = Convert.ToInt16(dr["Status"]);
                             }
                         }
                     }
@@ -131,7 +129,7 @@ namespace HMS_DataAccess
             int paymentMethodID,
             DateTime paymentDate,
             int createdByUserID,
-            string status,
+            int status,
             ref Exception error)
         {
             int? paymentID = null;
@@ -187,7 +185,7 @@ namespace HMS_DataAccess
             int UserID,
             int paymentMethodID,
             DateTime paymentDate,
-            string status,
+            int status,
             ref Exception error)
         {
             bool isUpdated = false;

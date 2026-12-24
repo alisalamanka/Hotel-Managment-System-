@@ -14,8 +14,7 @@ namespace HMS_Business
         public int PaymentMethodID { get; set; }
         public DateTime PaymentDate { get; set; }
         public int CreatedByUserID { get; set; }
-        public string Notes { get; set; }
-        public string Status { get; set; }
+        public int Status { get; set; }
 
         public enum EnMode
         {
@@ -33,8 +32,7 @@ namespace HMS_Business
             PaymentMethodID = -1;
             PaymentDate = DateTime.Now;
             CreatedByUserID = 0;
-            Notes = "";
-            Status = "Active";
+            Status = 1;
 
             Mode = EnMode.AddNew;
         }
@@ -46,8 +44,7 @@ namespace HMS_Business
             int paymentMethodID,
             DateTime paymentDate,
             int createdByUserID,
-            string notes,
-            string status)
+            int status)
         {
             this.PaymentID = paymentID;
             this.InvoiceID = InvoiceID;
@@ -56,7 +53,6 @@ namespace HMS_Business
             this.PaymentMethodID = paymentMethodID;
             this.PaymentDate = paymentDate;
             this.CreatedByUserID = createdByUserID;
-            this.Notes = notes;
             this.Status = status;
 
             Mode = EnMode.Update;
@@ -69,8 +65,7 @@ namespace HMS_Business
             int paymentMethodID = -1;
             DateTime paymentDate = DateTime.MinValue;
             int createdByUserID = 0;
-            string notes = "";
-            string status = "";
+            int status = 1;
             Exception error = null;
 
             bool isFound = ClsPaymentData.GetPaymentInfoByID(
@@ -80,7 +75,6 @@ namespace HMS_Business
                 ref paymentMethodID,
                 ref paymentDate,
                 ref createdByUserID,
-                ref notes,
                 ref status,
                 ref error);
 
@@ -100,7 +94,6 @@ namespace HMS_Business
                 paymentMethodID,
                 paymentDate,
                 createdByUserID,
-                notes,
                 status);
         }
 
@@ -119,6 +112,20 @@ namespace HMS_Business
                 default:
                     return "Cash";
 
+            }
+        }
+
+        public static string GetStatusString(int ID)
+        {
+            switch (ID)
+            {
+                case 1:
+                    return "Confirmed";
+                case 2:
+                    return "Cancelled";
+
+                default:
+                    return "Confirmed";
             }
         }
 
@@ -212,7 +219,7 @@ namespace HMS_Business
 
             if (isDeleted)
             {
-                this.Status = "Cancelled";
+                this.Status = 2;
             }
             else if (error != null)
             {

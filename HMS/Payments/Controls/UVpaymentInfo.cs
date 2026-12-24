@@ -27,7 +27,7 @@ namespace HMS.Payments.Controls
 
             lblPaymentMethode.Text = ClsPayment.GetPaymentMethodeString(_PaymentInfo.PaymentMethodID);
 
-            lblStatus.Text = _PaymentInfo.Status;
+            lblStatus.Text = ClsPayment.GetStatusString(_PaymentInfo.Status);
         }
 
         public void Clear()
