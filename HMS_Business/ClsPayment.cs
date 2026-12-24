@@ -195,8 +195,8 @@ namespace HMS_Business
                 this.PaymentID.Value,
                 this.InvoiceID,
                 this.Amount,
-                this.PaymentMethodID,
                 this.CreatedByUserID,
+                this.PaymentMethodID,
                 this.PaymentDate,
                 this.Status,
                 ref error);

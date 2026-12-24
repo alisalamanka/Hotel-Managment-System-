@@ -238,6 +238,12 @@
     <Compile Include="Payments\Controls\UVpaymentInfo.Designer.cs">
       <DependentUpon>UVpaymentInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Payments\FrmAddEdditPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payments\FrmAddEdditPayment.Designer.cs">
+      <DependentUpon>FrmAddEdditPayment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Payments\FrmPaymentDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -506,6 +512,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Payments\Controls\UVpaymentInfo.resx">
       <DependentUpon>UVpaymentInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\FrmAddEdditPayment.resx">
+      <DependentUpon>FrmAddEdditPayment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Payments\FrmPaymentDetails.resx">
       <DependentUpon>FrmPaymentDetails.cs</DependentUpon>
