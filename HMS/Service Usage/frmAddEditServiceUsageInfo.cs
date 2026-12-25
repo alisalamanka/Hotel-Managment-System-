@@ -102,7 +102,7 @@ namespace HMS.Service_Usage
                         txtEmployeeID.Text = "";
                         txtOrderID.Text = "";
 
-                        txtUserID.Text = "2";
+                        txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
                         txtUserID.Enabled = false;
 
                         txtTotalAmount.Text = "0.00";

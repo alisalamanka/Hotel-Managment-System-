@@ -63,7 +63,7 @@ namespace HMS.Payments
                     lblPaymentID.Text = "????";
                     txtInvoiceID.Text = "";
                     txtAmount.Text = "";
-                    txtUserID.Text = "2";
+                    txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
                     lblPaymentDate.Text = _PaymentInfo.PaymentDate.ToString("g");
                     CBstatus.SelectedIndex = 0;
                     break;

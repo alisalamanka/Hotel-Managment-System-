@@ -44,6 +44,7 @@ namespace HMS.Stays
             CBstatus.DataSource =
                 Enum.GetValues(typeof(ClsStay.EnStayStatus));
             DTPActualCheckOut.ShowCheckBox = true;
+            txtUserID.Enabled = false;
 
             switch (_mode)
             {
@@ -57,8 +58,7 @@ namespace HMS.Stays
                         txtRoomID.Text = "";
                         txtReservationID.Text = "";
 
-                        //txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
-                        txtUserID.Enabled = false;
+                        txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
 
                         DTPACtualCheckIn.Value = DateTime.Now;
                         DTPActualCheckOut.Value = DateTime.Now;

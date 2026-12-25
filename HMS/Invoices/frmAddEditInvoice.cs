@@ -20,6 +20,7 @@ namespace HMS.Invoices
         {
             txtRemainingAmount.Enabled = false;
             txtTotalAmount.Enabled = false;
+            txtUserID.Enabled = false;
             CBstatus.Enabled = false;
             switch (Mode)
             {
@@ -30,8 +31,7 @@ namespace HMS.Invoices
                         txtRemainingAmount.Text = "0";
                         txtStayID.Text = "????";
                         txtTotalAmount.Text = "0";
-                        //txtUserID.Text =CLSglobal.LoggedInUser.UserID.ToString();
-                        txtUserID.Text = "2";
+                        txtUserID.Text = CLSglobal.LoggedInUser.UserID.ToString();
                         DTPissueDate.Value = DateTime.Now;
                         DTPissueDate.Enabled = false;
 

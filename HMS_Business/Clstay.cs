@@ -233,6 +233,32 @@ namespace HMS_Business
         }
 
 
+        public static bool CheckOut(int stayID, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+
+            if (stayID <= 0)
+            {
+                errorMessage = "Invalid Stay ID.";
+                return false;
+            }
+
+            Exception error = null;
+            bool isSuccess = ClsStayData.StayCheckOut(stayID, ref error);
+
+            if (!isSuccess || error != null)
+            {
+                ClsGlobalClasses.ClsUtil.ClsLogger.LogError(
+                    $"Failed Check-Out for StayID = {stayID}", error);
+
+                errorMessage = error?.Message ?? "Check-out failed due to an unexpected error.";
+                return false;
+            }
+
+            return true;
+        }
+
+
         public bool UpdateStay()
         {
             return ClsStayData.UpdateStay(

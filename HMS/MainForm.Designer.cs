@@ -45,7 +45,6 @@
             this.TSMIshowcurrentUserInfo = new System.Windows.Forms.ToolStripMenuItem();
             this.TSMIchangePassword = new System.Windows.Forms.ToolStripMenuItem();
             this.TSMIsignOut = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnReport = new Guna.UI2.WinForms.Guna2Button();
             this.btnAdministrations = new Guna.UI2.WinForms.Guna2Button();
             this.btnServices = new Guna.UI2.WinForms.Guna2Button();
             this.btnOders = new Guna.UI2.WinForms.Guna2Button();
@@ -64,6 +63,7 @@
             this.lblEmail = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblUserName = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.PBuserImage = new Guna.UI2.WinForms.Guna2PictureBox();
+            this.btnPayments = new Guna.UI2.WinForms.Guna2Button();
             this.CMSadministrations.SuspendLayout();
             this.guna2CustomGradientPanel2.SuspendLayout();
             this.guna2CustomGradientPanel3.SuspendLayout();
@@ -186,9 +186,9 @@
             // 
             this.guna2CustomGradientPanel4.BackColor = System.Drawing.Color.Gainsboro;
             this.guna2CustomGradientPanel4.BorderRadius = 20;
+            this.guna2CustomGradientPanel4.Controls.Add(this.btnPayments);
             this.guna2CustomGradientPanel4.Controls.Add(this.PBuserpicture);
             this.guna2CustomGradientPanel4.Controls.Add(this.btnSettings);
-            this.guna2CustomGradientPanel4.Controls.Add(this.btnReport);
             this.guna2CustomGradientPanel4.Controls.Add(this.btnAdministrations);
             this.guna2CustomGradientPanel4.Controls.Add(this.btnServices);
             this.guna2CustomGradientPanel4.Controls.Add(this.btnOders);
@@ -237,7 +237,7 @@
             this.btnSettings.Image = global::HMS.Properties.Resources.setting1;
             this.btnSettings.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnSettings.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnSettings.Location = new System.Drawing.Point(31, 834);
+            this.btnSettings.Location = new System.Drawing.Point(31, 870);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.PressedColor = System.Drawing.Color.Blue;
             this.btnSettings.Size = new System.Drawing.Size(275, 57);
@@ -291,30 +291,6 @@
             this.TSMIsignOut.Text = "Sign Out";
             this.TSMIsignOut.Click += new System.EventHandler(this.TSMIsignOut_Click);
             // 
-            // btnReport
-            // 
-            this.btnReport.BackColor = System.Drawing.Color.Transparent;
-            this.btnReport.BorderRadius = 15;
-            this.btnReport.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnReport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnReport.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnReport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnReport.FillColor = System.Drawing.Color.Transparent;
-            this.btnReport.FocusedColor = System.Drawing.Color.CornflowerBlue;
-            this.btnReport.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReport.ForeColor = System.Drawing.Color.White;
-            this.btnReport.Image = global::HMS.Properties.Resources.report1;
-            this.btnReport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnReport.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnReport.Location = new System.Drawing.Point(28, 763);
-            this.btnReport.Name = "btnReport";
-            this.btnReport.PressedColor = System.Drawing.Color.Blue;
-            this.btnReport.Size = new System.Drawing.Size(275, 57);
-            this.btnReport.TabIndex = 11;
-            this.btnReport.Text = "Reports";
-            this.btnReport.MouseLeave += new System.EventHandler(this.btnexit);
-            this.btnReport.MouseHover += new System.EventHandler(this.btnHover);
-            // 
             // btnAdministrations
             // 
             this.btnAdministrations.BackColor = System.Drawing.Color.Transparent;
@@ -331,7 +307,7 @@
             this.btnAdministrations.Image = global::HMS.Properties.Resources.administrator;
             this.btnAdministrations.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnAdministrations.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnAdministrations.Location = new System.Drawing.Point(28, 692);
+            this.btnAdministrations.Location = new System.Drawing.Point(28, 795);
             this.btnAdministrations.Name = "btnAdministrations";
             this.btnAdministrations.PressedColor = System.Drawing.Color.Blue;
             this.btnAdministrations.Size = new System.Drawing.Size(275, 57);
@@ -355,7 +331,7 @@
             this.btnServices.Image = global::HMS.Properties.Resources.customer_service;
             this.btnServices.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnServices.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnServices.Location = new System.Drawing.Point(31, 621);
+            this.btnServices.Location = new System.Drawing.Point(31, 645);
             this.btnServices.Name = "btnServices";
             this.btnServices.PressedColor = System.Drawing.Color.Blue;
             this.btnServices.Size = new System.Drawing.Size(275, 57);
@@ -380,7 +356,7 @@
             this.btnOders.Image = global::HMS.Properties.Resources.Applications;
             this.btnOders.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnOders.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnOders.Location = new System.Drawing.Point(34, 550);
+            this.btnOders.Location = new System.Drawing.Point(34, 570);
             this.btnOders.Name = "btnOders";
             this.btnOders.PressedColor = System.Drawing.Color.Blue;
             this.btnOders.Size = new System.Drawing.Size(275, 57);
@@ -405,7 +381,7 @@
             this.btnStays.Image = global::HMS.Properties.Resources.Stays;
             this.btnStays.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnStays.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnStays.Location = new System.Drawing.Point(34, 479);
+            this.btnStays.Location = new System.Drawing.Point(34, 495);
             this.btnStays.Name = "btnStays";
             this.btnStays.PressedColor = System.Drawing.Color.Blue;
             this.btnStays.Size = new System.Drawing.Size(275, 57);
@@ -430,7 +406,7 @@
             this.btnRooms.Image = global::HMS.Properties.Resources.living_room;
             this.btnRooms.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnRooms.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnRooms.Location = new System.Drawing.Point(34, 408);
+            this.btnRooms.Location = new System.Drawing.Point(34, 420);
             this.btnRooms.Name = "btnRooms";
             this.btnRooms.PressedColor = System.Drawing.Color.Blue;
             this.btnRooms.Size = new System.Drawing.Size(275, 57);
@@ -455,7 +431,7 @@
             this.btnReservations.Image = global::HMS.Properties.Resources.reservation;
             this.btnReservations.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnReservations.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnReservations.Location = new System.Drawing.Point(34, 337);
+            this.btnReservations.Location = new System.Drawing.Point(34, 345);
             this.btnReservations.Name = "btnReservations";
             this.btnReservations.PressedColor = System.Drawing.Color.Blue;
             this.btnReservations.Size = new System.Drawing.Size(275, 57);
@@ -481,7 +457,7 @@
             this.btnGuests.Image = global::HMS.Properties.Resources.bridesmaids;
             this.btnGuests.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnGuests.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnGuests.Location = new System.Drawing.Point(34, 266);
+            this.btnGuests.Location = new System.Drawing.Point(34, 270);
             this.btnGuests.Name = "btnGuests";
             this.btnGuests.PressedColor = System.Drawing.Color.Blue;
             this.btnGuests.Size = new System.Drawing.Size(275, 57);
@@ -546,6 +522,7 @@
             this.btnDboard.Size = new System.Drawing.Size(275, 57);
             this.btnDboard.TabIndex = 3;
             this.btnDboard.Text = "Dashboard";
+            this.btnDboard.Click += new System.EventHandler(this.btnDboard_Click);
             this.btnDboard.MouseLeave += new System.EventHandler(this.btnexit);
             this.btnDboard.MouseHover += new System.EventHandler(this.btnHover);
             // 
@@ -649,6 +626,31 @@
             this.PBuserImage.TabIndex = 0;
             this.PBuserImage.TabStop = false;
             // 
+            // btnPayments
+            // 
+            this.btnPayments.BackColor = System.Drawing.Color.Transparent;
+            this.btnPayments.BorderRadius = 15;
+            this.btnPayments.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnPayments.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnPayments.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnPayments.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnPayments.FillColor = System.Drawing.Color.Transparent;
+            this.btnPayments.FocusedColor = System.Drawing.Color.CornflowerBlue;
+            this.btnPayments.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPayments.ForeColor = System.Drawing.Color.White;
+            this.btnPayments.Image = global::HMS.Properties.Resources.cash_flow;
+            this.btnPayments.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnPayments.ImageSize = new System.Drawing.Size(40, 40);
+            this.btnPayments.Location = new System.Drawing.Point(34, 720);
+            this.btnPayments.Name = "btnPayments";
+            this.btnPayments.PressedColor = System.Drawing.Color.Blue;
+            this.btnPayments.Size = new System.Drawing.Size(275, 57);
+            this.btnPayments.TabIndex = 13;
+            this.btnPayments.Text = "Payments";
+            this.btnPayments.Click += new System.EventHandler(this.btnPayments_Click);
+            this.btnPayments.MouseLeave += new System.EventHandler(this.btnexit);
+            this.btnPayments.MouseHover += new System.EventHandler(this.btnHover);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -689,7 +691,6 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel lblEmail;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblUserName;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel guna2CustomGradientPanel4;
-        private Guna.UI2.WinForms.Guna2Button btnReport;
         private Guna.UI2.WinForms.Guna2Button btnAdministrations;
         private Guna.UI2.WinForms.Guna2Button btnServices;
         private Guna.UI2.WinForms.Guna2Button btnOders;
@@ -715,5 +716,6 @@
         private System.Windows.Forms.ContextMenuStrip CMSGuests;
         private System.Windows.Forms.ToolStripMenuItem TMSAdNewGuest;
         private System.Windows.Forms.ToolStripMenuItem TSMIGuestList;
+        private Guna.UI2.WinForms.Guna2Button btnPayments;
     }
 }

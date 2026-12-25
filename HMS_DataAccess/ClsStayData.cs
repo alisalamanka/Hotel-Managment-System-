@@ -204,7 +204,32 @@ namespace HMS_DataAccess
             return hasInvoice;
         }
 
+        public static bool StayCheckOut(int stayID, ref Exception error)
+        {
+            error = null;
 
+            try
+            {
+                string connectionString = ConfigurationManager.AppSettings["ConnectionString"];
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                using (SqlCommand command = new SqlCommand("dbo.SP_Stay_CheckOut", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.Add("@StayID", SqlDbType.Int).Value = stayID;
+
+                    connection.Open();
+                    command.ExecuteNonQuery();
+
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex;
+                return false;
+            }
+        }
         public static bool ReservationLinkedWithStay(int ReservationID)
         {
             bool isLinked = false;

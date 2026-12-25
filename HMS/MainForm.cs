@@ -1,7 +1,9 @@
 ﻿using Guna.UI2.WinForms;
+using HMS.Dashboard;
 using HMS.Employees;
 using HMS.Guests;
 using HMS.Order;
+using HMS.Payments;
 using HMS.People;
 using HMS.Reservations;
 using HMS.Rooms;
@@ -126,6 +128,18 @@ namespace HMS
         private void btnStays_Click(object sender, EventArgs e)
         {
             FrmManageStays frm = new FrmManageStays();
+            frm.ShowDialog();
+        }
+
+        private void btnPayments_Click(object sender, EventArgs e)
+        {
+            FrmManagePayments frm = new FrmManagePayments();
+            frm.ShowDialog();
+        }
+
+        private void btnDboard_Click(object sender, EventArgs e)
+        {
+            FrmDashboard frm = new FrmDashboard();
             frm.ShowDialog();
         }
     }

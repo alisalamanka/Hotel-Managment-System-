@@ -158,6 +158,19 @@ namespace HMS_Business
             return dt;
         }
 
+        public int? CheckIn()
+        {
+            Exception e = null;
+            int? NewStayID = ClsReservationData.ReservationCheckIn(ReservationID.Value, UserID.Value, ref e);
+            if (NewStayID == null && e != null)
+            {
+                ClsUtil.ClsLogger.LogError("Failed To checkin", e);
+                return null;
+
+            }
+            return NewStayID;
+        }
+
         public static DataTable ReservationListByPage(int PageNumber, int PageSize)
         {
             Exception e = null;

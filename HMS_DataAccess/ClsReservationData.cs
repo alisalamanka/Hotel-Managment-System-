@@ -218,6 +218,47 @@ namespace HMS_DataAccess
             }
         }
 
+        public static int? ReservationCheckIn(int reservationID, int userID, ref Exception error)
+        {
+            int? newStayID = null;
+            error = null;
+
+            try
+            {
+                string connString = ConfigurationManager.AppSettings["ConnectionString"];
+
+                using (SqlConnection conn = new SqlConnection(connString))
+                using (SqlCommand cmd = new SqlCommand("dbo.SP_Reservation_CheckIn", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.Add("@reservationId", SqlDbType.Int).Value = reservationID;
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userID;
+
+                    SqlParameter newStayIdParam = new SqlParameter("@NewStayID", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    cmd.Parameters.Add(newStayIdParam);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+
+                    if (newStayIdParam.Value != null && newStayIdParam.Value != DBNull.Value)
+                    {
+                        newStayID = Convert.ToInt32(newStayIdParam.Value);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                newStayID = null;
+                error = ex;
+            }
+
+            return newStayID;
+        }
+
         public static bool ReservationExistsByID(int ID, ref Exception e)
         {
 
